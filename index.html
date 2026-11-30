@@ -762,7 +762,157 @@ input[type="search"] {
 
 
 }
+table{
+    width: calc(100% - 20px);
+    border-collapse: collapse;
+    background: white;
+}   
 
+thead th {
+    position: sticky;
+    top: 125px;
+    z-index: 999;
+    background: #2c3e50 !important;
+    color: white;
+}
+
+th, td{
+    border: 2px solid #000000;
+    text-align: center;
+}
+
+th{
+    background: #2c3e50;
+    color: white;
+    padding: 10px;
+}
+
+.mes{
+    width: 35px;
+    min-width: 35px;
+    max-width: 35px;
+    background: #008ac3;
+    color: #ffffff;
+    font-weight: bold;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-align: center;
+    vertical-align: middle;
+    font-size: 32px;
+}
+
+.fechamento-mes{
+    border-bottom: 3px solid #ff0000;
+}
+
+.fim-mes td{
+    border-bottom: 7px solid #008ac3;
+}
+
+.semana{
+    width: 25px;
+    min-width: 25px;
+    max-width: 25px;
+    font-weight: bold;
+    background: #eee;
+}
+
+.dia{
+    position: relative;
+    height: 90px;
+    max-height: 90px;
+    width: 120px;
+    min-width: 120px;
+    max-width: 120px;
+    padding: 8px;
+    vertical-align: top;
+    overflow: hidden;
+}
+
+.anotacao{
+    width: 100%;
+    height: 70px;
+    outline: none;
+    resize: none;
+    white-space: nowrap;      /* Impede que o texto quebre para baixo */
+    overflow: hidden;         /* Esconde o excesso */
+    text-overflow: ellipsis;  /* Adiciona os três pontinhos (...) */
+    text-transform: uppercase; /* Deixa tudo em letras maiúsculas automaticamente */
+    font-weight: bold;        /* Deixa tudo em negrito (bold) */
+    color: #000000;
+    text-shadow: 
+        -1px -1px 0 #ffffff,  
+         1px -1px 0 #ffffff, 
+        -1px  1px 0 #ffffff,  
+         1px  1px 0 #ffffff;
+}
+
+    .domingo-celula .anotacao {
+    text-shadow: none !important;
+}
+
+.data{
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+    right: 0;
+    font-size: 16px;
+    color: #666666;
+    font-weight: bold;
+    text-align: center;
+    background: inherit;
+}
+
+.hoje{
+    background: #ffff00;
+    border: 3px solid #000000 !important;
+    animation: piscar-hoje 2s infinite !important; /* Faz o dia atual piscar */
+}
+
+.hoje .data{
+    font-weight: bold;
+    color: #e65100;
+}
+
+.marcador-hoje{
+    font-size: 10px;
+    font-weight: bold;
+    color: #e65100;
+    display: block;
+}
+
+@keyframes piscar {
+    0% { opacity: 1; background-color: #ffffff; color: black; }
+    50% { opacity: 0.3; background-color: #000000; color: white; }
+    100% { opacity: 1; background-color: #ff0000; color: white; }
+}
+
+.semana-atual {
+    animation: piscar 0.2s infinite !important;
+}
+
+.domingo-celula {
+    background-color: #2ecc71 !important;
+    border-top: 1px solid #000000 !important;
+    border-bottom: 1px solid #000000 !important;
+    border-right: 1px solid #000000 !important;
+    /* O truque definitivo para o PC desenhar as linhas à força */
+    box-shadow: inset -1px 0 0 #000000, inset 0 1px 0 #000000, inset 0 -1px 0 #000000 !important;
+}
+
+.domingo-celula .data {
+    color: #ffffff !important;
+}
+
+.domingo-celula .anotacao {
+    color: #ffffff !important;
+}
+
+@keyframes piscar-hoje {
+    0% { opacity: 1; background-color: #ffffff; color: #000000; }
+    50% { opacity: 0.4; background-color: #ffff00; color: #000000; }
+    100% { opacity: 1; background-color: #008ac3; color: #000000; }
+}    
 </style>
     
 </head>
