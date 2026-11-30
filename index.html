@@ -3,26 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="google-site-verification" content="iJrEz_PAT2UyqJK8oxP3mkdpwd9j6w82uYT1WlbSZQA" />
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="description" content="Agenda com bloco de notas online. Consulte a previsão do tempo hoje, organize tarefas e acompanhe o ano completo. Grátis para imprimir ou baixar em PDF.">
 <meta name="author" content="Æ Maribone Tecnologia">
 <meta name="generator" content="Æ Maribone Tecnologia">
-<meta name="robots" content="/index, follow">
+<meta name="robots" content="index, follow">
 <meta name="keywords" content="Desenvolvimento de Sistemas, Licenciamento de Software, Design de Projetos. Seu sistema com a Raiz Maribone!">
 <title>Semanas do Ano 2026</title>
 
 <style>
-header {
-    background-size: 20%;
-    background-repeat: no-repeat;
-    margin: 1px; 
-    border: 1px solid #ffffff;
-    border-bottom: 1px solid #ffffff;
-    box-sizing: border-box; 
-    max-width: 100%;
-    height: auto;
-}
-
 *{
     margin: 0;
     padding: 0;
@@ -32,44 +21,71 @@ header {
 
 body{
     background: #f4f4f4;
-    padding: 3px;
-    overflow-x: auto;
-    
+    padding: 0;
+    margin: 0;
+    overflow-x: hidden;
 }
 
-h1{
-    margin-bottom: 10px;
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #ffffff;
+    padding: 12px 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    width: 100%;
 }
-    
+
+header img {
+    width: 200px;
+    max-width: 100%;
+    height: auto;
+}
+
+h1 {
+    font-size: 1.5rem;
+    color: #2c3e50;
+    margin: 0;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 10px;
+}
+
 table{
-    width: calc(100% - 20px);
     border-collapse: collapse;
     background: white;
+    margin: 0 auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
 }   
 
 thead th {
     position: sticky;
-    top: 125px;
+    top: 75px;
     z-index: 999;
     background: #2c3e50 !important;
     color: white;
+    padding: 12px 8px;
+    font-size: 14px;
+    text-transform: uppercase;
 }
 
 th, td{
-    border: 2px solid #000000;
+    border: 1px solid #dcdcdc;
     text-align: center;
 }
 
-th{
-    background: #2c3e50;
-    color: white;
-    padding: 10px;
-}
-
 .mes{
-    width: 35px;
-    min-width: 35px;
-    max-width: 35px;
+    width: 40px;
+    min-width: 40px;
+    max-width: 40px;
     background: #008ac3;
     color: #ffffff;
     font-weight: bold;
@@ -77,7 +93,8 @@ th{
     transform: rotate(180deg);
     text-align: center;
     vertical-align: middle;
-    font-size: 32px;
+    font-size: 24px;
+    letter-spacing: 2px;
 }
 
 .fechamento-mes{
@@ -85,49 +102,44 @@ th{
 }
 
 .fim-mes td{
-    border-bottom: 7px solid #008ac3;
+    border-bottom: 5px solid #008ac3;
 }
 
 .semana{
-    width: 25px;
-    min-width: 25px;
-    max-width: 25px;
+    width: 35px;
+    min-width: 35px;
+    max-width: 35px;
     font-weight: bold;
-    background: #eee;
+    background: #eef2f5;
+    color: #333;
+    font-size: 13px;
 }
 
 .dia{
     position: relative;
-    height: 90px;
-    max-height: 90px;
-    width: 120px;
-    min-width: 120px;
-    max-width: 120px;
-    padding: 8px;
+    height: 95px;
+    width: 125px;
+    min-width: 125px;
+    max-width: 125px;
+    padding: 6px;
     vertical-align: top;
-    overflow: hidden;
+    background: #ffffff;
+    transition: background 0.2s;
 }
 
 .anotacao{
     width: 100%;
-    height: 70px;
+    height: 65px;
     outline: none;
     resize: none;
-    white-space: nowrap;      /* Impede que o texto quebre para baixo */
-    overflow: hidden;         /* Esconde o excesso */
-    text-overflow: ellipsis;  /* Adiciona os três pontinhos (...) */
-    text-transform: uppercase; /* Deixa tudo em letras maiúsculas automaticamente */
-    font-weight: bold;        /* Deixa tudo em negrito (bold) */
-    color: #000000;
-    text-shadow: 
-        -1px -1px 0 #ffffff,  
-         1px -1px 0 #ffffff, 
-        -1px  1px 0 #ffffff,  
-         1px  1px 0 #ffffff;
-}
-
-    .domingo-celula .anotacao {
-    text-shadow: none !important;
+    white-space: pre-wrap;
+    overflow-y: auto;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 14px; /* Evita zoom automático no mobile */
+    color: #111111;
+    border: none;
+    background: transparent;
 }
 
 .data{
@@ -135,117 +147,141 @@ th{
     bottom: 4px;
     left: 0;
     right: 0;
-    font-size: 16px;
-    color: #666666;
+    font-size: 13px;
+    color: #777777;
     font-weight: bold;
     text-align: center;
-    background: inherit;
 }
 
 .hoje{
-    background: #ffff00;
-    border: 3px solid #000000 !important;
-    animation: piscar-hoje 2s infinite !important; /* Faz o dia atual piscar */
+    background: #fffde7 !important;
+    border: 2px solid #fbc02d !important;
 }
 
 .hoje .data{
-    font-weight: bold;
     color: #e65100;
-}
-
-.marcador-hoje{
-    font-size: 10px;
-    font-weight: bold;
-    color: #e65100;
-    display: block;
-}
-
-@keyframes piscar {
-    0% { opacity: 1; background-color: #ffffff; color: black; }
-    50% { opacity: 0.3; background-color: #000000; color: white; }
-    100% { opacity: 1; background-color: #ff0000; color: white; }
+    font-weight: 900;
 }
 
 .semana-atual {
-    animation: piscar 0.2s infinite !important;
+    background: #e3f2fd !important;
+    border-left: 3px solid #008ac3 !important;
 }
 
 .domingo-celula {
-    background-color: #2ecc71 !important;
-    border-top: 1px solid #000000 !important;
-    border-bottom: 1px solid #000000 !important;
-    border-right: 1px solid #000000 !important;
-    /* O truque definitivo para o PC desenhar as linhas à força */
-    box-shadow: inset -1px 0 0 #000000, inset 0 1px 0 #000000, inset 0 -1px 0 #000000 !important;
+    background-color: #e8f8f5 !important;
 }
 
 .domingo-celula .data {
-    color: #ffffff !important;
+    color: #27ae60 !important;
 }
 
-.domingo-celula .anotacao {
-    color: #ffffff !important;
+/* Botão Flutuante para ir para Hoje */
+.btn-hoje {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #008ac3;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 30px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    cursor: pointer;
+    z-index: 1001;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s, background 0.2s;
 }
 
-@keyframes piscar-hoje {
-    0% { opacity: 1; background-color: #ffffff; color: #000000; }
-    50% { opacity: 0.4; background-color: #ffff00; color: #000000; }
-    100% { opacity: 1; background-color: #008ac3; color: #000000; }
-}    
+.btn-hoje:hover {
+    background: #006b98;
+    transform: scale(1.05);
+}
+
+main {
+    max-width: 800px; 
+    margin: 40px auto; 
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+main section {
+    margin-bottom: 20px;
+}
+
+main h2 {
+    color: #2c3e50;
+    margin-bottom: 8px;
+    font-size: 1.2rem;
+}
+
+main p, main ul {
+    color: #555;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+main ul {
+    padding-left: 20px;
+}
 </style>
-
 </head>
 
 <body>
-<header style="display:flex; align-items:center; gap:30px; position:sticky; top:0; z-index:1000; background:#ffffff; padding: 10px;">
+
+<header>
     <a href="https://maribone.github.io/maribone">
-        <img src="https://lh7-us.googleusercontent.com/QXf3JP0Hqkn2WY2_aoz-PWQtenCJtb2gXCRS7D1nI3U5VhQmeKjm5_znfd0WeyuMNvHCZFFWgroFfCyEc0Oam7jBk17vrdmHu3Ee1ztuwHH9C7hVCHwvKGSreh7-ZZ6e4hsocPLMhwbtU3osLph3FcawbpnYFA"
-             style="width:25em; max-width:100%; height:auto; padding-top:1%;">
+        <img src="https://lh7-us.googleusercontent.com/QXf3JP0Hqkn2WY2_aoz-PWQtenCJtb2gXCRS7D1nI3U5VhQmeKjm5_znfd0WeyuMNvHCZFFWgroFfCyEc0Oam7jBk17vrdmHu3Ee1ztuwHH9C7hVCHwvKGSreh7-ZZ6e4hsocPLMhwbtU3osLph3FcawbpnYFA" alt="Logo Maribone">
     </a>
-    <h1 style="margin:0;">Semanas do Ano 2026</h1>
+    <h1>Semanas do Ano 2026</h1>
 </header>
 
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th></th>
+                <th>Sem</th>
+                <th>SEG</th>
+                <th>TER</th>
+                <th>QUA</th>
+                <th>QUI</th>
+                <th>SEX</th>
+                <th>SAB</th>
+                <th>DOM</th>
+            </tr>
+        </thead>
+        <tbody id="agenda"></tbody>
+    </table>
+</div>
 
+<button class="btn-hoje" onclick="irParaHoje()">📅 Hoje</button>
 
-<table>
-<thead>
-<tr>
-<th></th>
-<th>Sem</th>
-<th>SEG</th>
-<th>TER</th>
-<th>QUA</th>
-<th>QUI</th>
-<th>SEX</th>
-<th>SAB</th>
-<th>DOM</th>
-</tr>
-</thead>
-<tbody id="agenda"></tbody>
-</table>
-    
-     <!-- O BLOCO DE TEXTO QUE VAI TE COLOCAR NO TOPO DO GOOGLE -->
-    <main style="max-width: 800px; margin: 0 auto; padding: 20px;">
-        <section>
-            <h2>O que é o Semanas do Ano?</h2>
-            <p>O <strong>Semanas do Ano</strong> é um <strong>planner digital gratuito</strong> projetado para profissionais, desenvolvedores e equipes que buscam alta performance através de metodologias ágeis.</p>
-        </section>
+<main>
+    <section>
+        <h2>O que é o Semanas do Ano?</h2>
+        <p>O <strong>Semanas do Ano</strong> é um <strong>planner digital gratuito</strong> projetado para profissionais, desenvolvedores e equipes que buscam alta performance através de metodologias ágeis.</p>
+    </section>
 
-        <section>
-            <h2>Planejamento de Sprint Semanal e Gestão de Tempo</h2>
-            <p>Nossa plataforma revoluciona a gestão tradicional ao dividir o ano completo em <strong>52 sprints semanais</strong>. Isso permite focar exclusivamente nas metas de curto prazo, reduzindo a ansiedade e aumentando a taxa de entrega de projetos.</p>
-        </section>
+    <section>
+        <h2>Planejamento de Sprint Semanal e Gestão de Tempo</h2>
+        <p>Nossa plataforma revoluciona a gestão tradicional ao dividir o ano completo em <strong>52 sprints semanais</strong>. Isso permite focar exclusivamente nas metas de curto prazo, reduzindo a ansiedade e aumentando a taxa de entrega de projetos.</p>
+    </section>
 
-        <section>
-            <h2>Diferenciais do Nosso Organizador Semanal</h2>
-            <ul>
-                <li><strong>Inteligência Climática:</strong> Exibição integrada de dados de clima e tempo para auxiliar no planejamento de reuniões, entregas e home office.</li>
-                <li><strong>Flexibilidade de Formato:</strong> Ideal tanto para o uso digital quanto como um <strong>planner semanal para imprimir grátis em PDF</strong>.</li>
-                <li><strong>Foco em Tecnologia:</strong> Perfeito para o gerenciamento de cronogramas de desenvolvimento de sistemas e lançamentos em lojas de aplicativos.</li>
-            </ul>
-        </section>
-    </main>
-
+    <section>
+        <h2>Diferenciais do Nosso Organizador Semanal</h2>
+        <ul>
+            <li><strong>Inteligência Climática:</strong> Exibição integrada de dados de clima e tempo para auxiliar no planejamento de reuniões, entregas e home office.</li>
+            <li><strong>Flexibilidade de Formato:</strong> Ideal tanto para o uso digital quanto como um <strong>planner semanal para imprimir grátis em PDF</strong>.</li>
+            <li><strong>Foco em Tecnologia:</strong> Perfeito para o gerenciamento de cronogramas de desenvolvimento de sistemas e lançamentos em lojas de aplicativos.</li>
+        </ul>
+    </section>
+</main>
 
 <script>
 const agenda = document.getElementById("agenda");
@@ -267,14 +303,11 @@ for(let i = 0; i < 52; i++){
     });
 }
 
-// Agrupa pelo mês que pertence ao ano de 2026
 let grupos = {};
 
 semanas.forEach(s => {
     let dias2026 = s.dias.filter(d => d.getFullYear() == 2026);
-    if(dias2026.length === 0){
-        return;
-    }
+    if(dias2026.length === 0) return;
 
     let contagem = {};
     dias2026.forEach(d => {
@@ -286,13 +319,13 @@ semanas.forEach(s => {
         contagem[a] > contagem[b] ? a : b
     );
 
-    if(!grupos[mes]){
-        grupos[mes] = [];
-    }
+    if(!grupos[mes]) grupos[mes] = [];
     grupos[mes].push(s);
 });
     
-// Monta tabela com rowspan dinâmico
+let htmlMaster = "";
+let hojeRef = new Date();
+
 Object.keys(grupos).forEach(mes => {
     let lista = grupos[mes];
     let totalSemanasMes = lista.length;
@@ -302,15 +335,9 @@ Object.keys(grupos).forEach(mes => {
         let linha = ultimaSemana ? '<tr class="fim-mes">' : '<tr>';
 
         if (index === 0) {
-            linha += `
-            <td class="mes ${ultimaSemana ? "fechamento-mes" : ""}" rowspan="${totalSemanasMes}">
-                ${mes}
-            </td>
-            `;
+            linha += `<td class="mes ${ultimaSemana ? "fechamento-mes" : ""}" rowspan="${totalSemanasMes}">${mes}</td>`;
         }
 
-        // Descobre se esta semana contém o dia de hoje para piscar
-        let hojeRef = new Date();
         let contemHoje = sem.dias.some(d => 
             d.getDate() === hojeRef.getDate() &&
             d.getMonth() === hojeRef.getMonth() &&
@@ -318,50 +345,40 @@ Object.keys(grupos).forEach(mes => {
         );
         let classeSemanaAtual = contemHoje ? "semana-atual" : "";
 
-        linha += `
-        <td class="semana ${classeSemanaAtual}">
-            ${String(sem.numero).padStart(2, "0")}
-        </td>
-        `;
+        linha += `<td class="semana ${classeSemanaAtual}">${String(sem.numero).padStart(2, "0")}</td>`;
 
         sem.dias.forEach(d => {
-            let data = String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0");
-            let classeHoje = "";
-            let marcador = "";
-
-            if(
+            let dataStr = String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0");
+            let dataIso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+            
+            let ehHoje = (
                 d.getDate() === hojeRef.getDate() &&
                 d.getMonth() === hojeRef.getMonth() &&
                 d.getFullYear() === hojeRef.getFullYear()
-            ){
-                classeHoje = "hoje";
-                marcador = `<span class="marcador-hoje"></span>`;
-            }
+            );
 
-            let idAtributo = (classeHoje === "hoje") ? 'id="hoje"' : '';
-
-            let classeDomingo = "";
-            if (d.getDay() === 0) {
-                classeDomingo = "domingo-celula";
-            }
+            let classeHoje = ehHoje ? "hoje" : "";
+            let idAtributo = ehHoje ? 'id="hoje-celula"' : '';
+            let classeDomingo = (d.getDay() === 0) ? "domingo-celula" : "";
 
             linha += `
-            <td ${idAtributo} class="dia ${classeHoje} ${classeDomingo}" data-data="${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}">
-                <div class="anotacao" contenteditable="true"></div>
-                ${marcador}
-                <span class="data">${data}</span>
+            <td ${idAtributo} class="dia ${classeHoje} ${classeDomingo}" data-data="${dataIso}">
+                <textarea class="anotacao" placeholder="..."></textarea>
+                <span class="data">${dataStr}</span>
             </td>
             `;
         });
 
         linha += "</tr>";
-        agenda.innerHTML += linha;
+        htmlMaster += linha;
     });
 });
 
-// Leva automaticamente para o dia atual após o carregamento completo
-setTimeout(() => {
-    const hojeElement = document.getElementById("hoje");
+agenda.innerHTML = htmlMaster;
+
+// Função para centralizar no dia de hoje
+function irParaHoje() {
+    const hojeElement = document.getElementById("hoje-celula");
     if(hojeElement){
         hojeElement.scrollIntoView({
             behavior: "smooth",
@@ -369,7 +386,10 @@ setTimeout(() => {
             inline: "center"
         });
     }
-}, 100);
+}
+
+// Leva automaticamente para o dia atual após o carregamento
+setTimeout(irParaHoje, 200);
 
 // ========================================
 // LOCALSTORAGE DA AGENDA
@@ -382,17 +402,13 @@ anotacoes.forEach(anotacao => {
     const salvo = localStorage.getItem("agenda_maribone_" + data);
 
     if (salvo !== null) {
-        anotacao.innerHTML = salvo;
+        anotacao.value = salvo;
     }
-});
 
-anotacoes.forEach(anotacao => {
     anotacao.addEventListener("input", function(){
-        const dia = anotacao.closest(".dia");
-        const data = dia.dataset.data;
         localStorage.setItem(
             "agenda_maribone_" + data,
-            anotacao.innerHTML
+            anotacao.value
         );
     });
 });
