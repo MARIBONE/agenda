@@ -231,6 +231,17 @@ height: 60vw;
 background-color: #000000;
 }
 
+    article {
+margin:1px; 
+border: 1px solid #a7a7a7;
+border-top: 0px solid #a7a7a7;
+margin-top: -1px;
+box-sizing: border-box; 
+max-width: 100%;
+height: 60vw;
+background-color: #000000;
+}
+
 
 
 
@@ -386,8 +397,8 @@ input[type="search"] {
 
 
 
-table{
-    width: 98vw;
+table {
+    width: auto;
     border-collapse: collapse;
     background: white;
 }   
@@ -400,18 +411,18 @@ thead th {
     color: white;
 }
 
-th, td{
+th, td {
     border: 2px solid #000000;
     text-align: center;
 }
 
-th{
+th {
     background: #2c3e50;
     color: white;
     padding: 10px;
 }
 
-.mes{
+.mes {
     width: 35px;
     min-width: 35px;
     max-width: 35px;
@@ -425,15 +436,15 @@ th{
     font-size: 32px;
 }
 
-.fechamento-mes{
+.fechamento-mes {
     border-bottom: 3px solid #ff0000;
 }
 
-.fim-mes td{
+.fim-mes td {
     border-bottom: 7px solid #008ac3;
 }
 
-.semana{
+.semana {
     width: 25px;
     min-width: 25px;
     max-width: 25px;
@@ -441,7 +452,7 @@ th{
     background: #eee;
 }
 
-.dia{
+.dia {
     position: relative;
     height: 90px;
     max-height: 90px;
@@ -453,7 +464,7 @@ th{
     overflow: hidden;
 }
 
-.anotacao{
+.anotacao {
     width: 100%;
     height: 70px;
     outline: none;
@@ -475,7 +486,7 @@ th{
     text-shadow: none !important;
 }
 
-.data{
+.data {
     position: absolute;
     bottom: 4px;
     left: 0;
@@ -487,18 +498,18 @@ th{
     background: inherit;
 }
 
-.hoje{
+.hoje {
     background: #ffff00;
     border: 3px solid #000000 !important;
     animation: piscar-hoje 2s infinite !important; /* Faz o dia atual piscar */
 }
 
-.hoje .data{
+.hoje .data {
     font-weight: bold;
     color: #e65100;
 }
 
-.marcador-hoje{
+.marcador-hoje {
     font-size: 10px;
     font-weight: bold;
     color: #e65100;
@@ -577,7 +588,7 @@ th{
     
 </header>
 
-
+<article>
 <table>
 <thead>
 <tr>
@@ -594,7 +605,7 @@ th{
 </thead>
 <tbody id="agenda"></tbody>
 </table>
-    
+</article>
 
 
 
